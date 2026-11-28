@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech &amp; Data Job Market Explorer - Mexico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-chart-line"></i>
+        </div>
+        <div>
+          <h1>Tech &amp; Data Job Market Explorer - Mexico</h1>
+          <p class="subtitle">Panel interactivo de analitica sobre salarios, demanda tecnologica y modalidades en MX</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="status-pill">
+          <span class="status-dot"></span>
+          Mercado Tech MX
+        </span>
+      </div>
+    </header>
+
+    <section class="filters-panel" aria-label="Filtros del tablero">
+      <div class="filter-group">
+        <label for="filter-role"><i class="fa-solid fa-briefcase"></i> Rol</label>
+        <select id="filter-role">
+          <option value="all">Todos los roles</option>
+          <option value="Data Scientist">Data Scientist</option>
+          <option value="Data Analyst">Data Analyst</option>
+          <option value="Database Admin">Database Admin</option>
+          <option value="Software Engineer">Software Engineer</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-modality"><i class="fa-solid fa-laptop-house"></i> Modalidad</label>
+        <select id="filter-modality">
+          <option value="all">Todas las modalidades</option>
+          <option value="Remoto">Remoto</option>
+          <option value="Hibrido">Hibrido</option>
+          <option value="Presencial">Presencial</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-level"><i class="fa-solid fa-layer-group"></i> Nivel</label>
+        <select id="filter-level">
+          <option value="all">Todos los niveles</option>
+          <option value="Junior">Junior</option>
+          <option value="Mid">Mid</option>
+          <option value="Senior">Senior</option>
+        </select>
+      </div>
+
+      <div class="filter-actions">
+        <button id="reset-filters" type="button" class="btn-reset">
+          <i class="fa-solid fa-rotate-left"></i> Restablecer
+        </button>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Indicadores clave">
+      <article class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Vacantes analizadas</span>
+          <span class="kpi-icon icon-indigo"><i class="fa-solid fa-database"></i></span>
+        </div>
+        <div class="kpi-value" id="kpi-total">0</div>
+        <div class="kpi-foot" id="kpi-total-sub">100% del dataset</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Salario promedio mensual</span>
+          <span class="kpi-icon icon-emerald"><i class="fa-solid fa-sack-dollar"></i></span>
+        </div>
+        <div class="kpi-value" id="kpi-salary">$0 MXN</div>
+        <div class="kpi-foot" id="kpi-salary-sub">Bruto mensual estimado</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Tecnologia mas demandada</span>
+          <span class="kpi-icon icon-indigo"><i class="fa-solid fa-code"></i></span>
+        </div>
+        <div class="kpi-value" id="kpi-tech">-</div>
+        <div class="kpi-foot" id="kpi-tech-sub">0 menciones</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Trabajo remoto</span>
+          <span class="kpi-icon icon-emerald"><i class="fa-solid fa-globe"></i></span>
+        </div>
+        <div class="kpi-value" id="kpi-remote">0%</div>
+        <div class="kpi-foot" id="kpi-remote-sub">0 vacantes remotas</div>
+      </article>
+    </section>
+
+    <section class="charts-grid" aria-label="Graficas de mercado">
+      <article class="chart-card">
+        <div class="card-header">
+          <h2>Salario promedio por rol</h2>
+          <span class="card-tag">MXN / mes</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="salaryByRoleChart"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="card-header">
+          <h2>Top 8 tecnologias mas pedidas</h2>
+          <span class="card-tag">Frecuencia</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="topTechChart"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="card-header">
+          <h2>Modalidad de trabajo</h2>
+          <span class="card-tag">Proporcion</span>
+        </div>
+        <div class="chart-wrap chart-wrap-doughnut">
+          <canvas id="modalityChart"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class="table-card" aria-label="Explorador de vacantes">
+      <div class="table-toolbar">
+        <div class="table-title-group">
+          <h2>Explorador de vacantes</h2>
+          <span class="result-badge" id="table-count">0 resultados</span>
+        </div>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="search-input" placeholder="Buscar por puesto, empresa, ciudad o tecnologia...">
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Puesto</th>
+              <th>Empresa y sede</th>
+              <th>Nivel</th>
+              <th>Modalidad</th>
+              <th>Tecnologias</th>
+              <th class="text-right">Salario mensual</th>
+            </tr>
+          </thead>
+          <tbody id="jobs-tbody"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state hidden">
+          <i class="fa-solid fa-filter-circle-xmark"></i>
+          <p>No se encontraron vacantes con los filtros o busqueda actuales.</p>
+        </div>
+      </div>
+
+      <div class="pagination-bar">
+        <span class="pagination-info" id="pagination-info">Mostrando 0 de 0 vacantes</span>
+        <div class="pagination-controls" id="pagination-controls"></div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span>Tech &amp; Data Job Market Explorer - Mexico</span>
+      <span>Datos referenciales basados en el mercado tech mexicano</span>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
